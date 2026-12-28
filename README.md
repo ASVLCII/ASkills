@@ -1,5 +1,7 @@
 # ASkills
 
+[UTK — Ultimate Token Killer](UTK/README.md) is an optional companion for reducing agent context. It also has a [standalone repository](https://github.com/ASVLCII/UTK).
+
 [Choose a skill](skills/askills/SKILL.md) · [Plugin setup](PLUGIN.md)
 
 Run `python package_plugin.py` with Python 3.9+ to build `ASkills-plugin.zip`. The archive contains a local marketplace, seven skills, the ASkills selection guide and optional reply defaults.
