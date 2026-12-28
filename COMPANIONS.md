@@ -1,6 +1,6 @@
 # Optional AS plugins
 
-Each plugin has specialist skills. Each standalone folder combines the workflows for that topic. Choose either format per topic to avoid overlapping instructions.
+Choose one format per topic to avoid duplicate instructions. Plugins offer separate skills. Standalone folders combine them.
 
 | Plugin | Specialist skills | Standalone |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Each plugin has specialist skills. Each standalone folder combines the workflows
 
 ## Codex plugins
 
-From the cloned ASkills repository, register the local marketplace once. Run only the add commands for plugins you want. If you already have an as-local marketplace pointing elsewhere, check its location before registering this checkout.
+Check where any existing `as-local` marketplace points first. Register the ASkills checkout once from its root, then add only the plugins you want.
 
     codex plugin marketplace add .
     codex plugin add ascode@as-local
@@ -23,8 +23,10 @@ For standalone use, copy the entire selected directory from [standalone](standal
 
 ## Helpers and limits
 
-Use Python 3.11+ for the helpers and Git for baseline and verification checks. Run the following from the repository root to test the helpers in a temporary Git repository and check the standalone copies.
+With Python 3.11+ and Git, run this from the repo root to check the standalone copies and test helpers in a temporary repo.
 
     python tests/companion_helpers.py
 
-These skills guide the agent. They do not force it to run tools. AScode creates a temporary clone for baseline work. Its verification helper runs the command supplied to it, so use trusted commands only. It compares Git-visible files and HEAD. Check ignored inputs and environment changes separately. ASresearch relies on accessible sources. Design and video tools mentioned in the skills are separate dependencies.
+**Use only trusted commands.** AScode runs them during verification. It compares HEAD and Git-visible files. Check ignored inputs and environment changes separately. Baselines use a temporary clone.
+
+Skills guide tool use without enforcing it. ASresearch needs accessible sources. Design and video tools install separately.
