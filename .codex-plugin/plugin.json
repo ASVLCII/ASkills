@@ -1,0 +1,9 @@
+{
+  "name": "askills",
+  "version": "1.0.0",
+  "description": "Seven skills and a guide for short replies, project handoffs, decisions and review.",
+  "author": {"name": "ASVLCII"},
+  "repository": "https://github.com/ASVLCII/ASkills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

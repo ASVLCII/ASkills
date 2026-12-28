@@ -1,5 +1,9 @@
 # ASkills
 
+[Choose a skill](skills/askills/SKILL.md) · [Plugin setup](PLUGIN.md)
+
+Run `python package_plugin.py` with Python 3.9+ to build `ASkills-plugin.zip`. The archive contains a local marketplace, seven skills, the ASkills selection guide and optional reply defaults.
+
 Universal agent skills that work with any capable model, provider, or operating system. Plain Markdown, no dependencies.
 
 Seven skills, built from the ideas in [TStack](https://github.com/t3dotgg/tstack) and generalized so they are not tied to one agent, model, forge, or workflow:
@@ -14,7 +18,7 @@ Seven skills, built from the ideas in [TStack](https://github.com/t3dotgg/tstack
 | `council` | Examines a decision from independent perspectives without silently editing the work. |
 | `takeover` | Finishes work inherited from a person, another agent, or an earlier attempt. |
 
-`simple-dimple` and `anti-yap` are installed together as the **default reply style** for every agent on the machine.
+The cross-provider installers set `simple-dimple` and `anti-yap` as the default reply style in supported instruction files. Plugin-only installs leave your global rules alone.
 
 ## Install
 
