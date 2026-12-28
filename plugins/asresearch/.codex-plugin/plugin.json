@@ -1,0 +1,11 @@
+{
+  "name": "asresearch",
+  "version": "0.2.2",
+  "description": "Research sources, trends, software and career opportunities.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASresearch",
+    "shortDescription": "Trace claims to evidence across sources and software",
+    "category": "Developer Tools"
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "AScode"
+  short_description: "Build, debug, and verify focused code changes"

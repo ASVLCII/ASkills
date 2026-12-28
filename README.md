@@ -1,5 +1,7 @@
 # ASkills
 
+[AScode, ASresearch, ASdesign and ASwrite](COMPANIONS.md) are optional plugins with 25 specialist skills and four standalone alternatives.
+
 [UTK — Ultimate Token Killer](UTK/README.md) is an optional companion for reducing agent context. It also has a [standalone repository](https://github.com/ASVLCII/UTK).
 
 [Choose a skill](skills/askills/SKILL.md) · [Plugin setup](PLUGIN.md)

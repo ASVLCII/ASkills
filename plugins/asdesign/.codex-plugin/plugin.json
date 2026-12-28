@@ -1,0 +1,11 @@
+{
+  "name": "asdesign",
+  "version": "0.2.2",
+  "description": "Design interfaces, diagrams, decks, graphics and motion.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASdesign",
+    "shortDescription": "Design and verify visual experiences",
+    "category": "Design"
+  }
+}

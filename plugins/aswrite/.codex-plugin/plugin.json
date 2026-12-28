@@ -1,0 +1,11 @@
+{
+  "name": "aswrite",
+  "version": "0.2.2",
+  "description": "Develop ideas, edit prose, write marketing copy and produce videos.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASwrite",
+    "shortDescription": "Writing, editing, scripts and video production",
+    "category": "Writing"
+  }
+}

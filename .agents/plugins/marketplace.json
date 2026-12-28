@@ -1,0 +1,56 @@
+{
+  "name": "as-local",
+  "interface": {
+    "displayName": "AS Local"
+  },
+  "plugins": [
+    {
+      "name": "ascode",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ascode"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "asresearch",
+      "source": {
+        "source": "local",
+        "path": "./plugins/asresearch"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "asdesign",
+      "source": {
+        "source": "local",
+        "path": "./plugins/asdesign"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    },
+    {
+      "name": "aswrite",
+      "source": {
+        "source": "local",
+        "path": "./plugins/aswrite"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Writing"
+    }
+  ]
+}

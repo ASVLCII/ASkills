@@ -1,0 +1,11 @@
+{
+  "name": "ascode",
+  "version": "0.2.2",
+  "description": "Plan, build, debug, simplify and review code changes.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AScode",
+    "shortDescription": "Focused coding workflows with verification",
+    "category": "Developer Tools"
+  }
+}
