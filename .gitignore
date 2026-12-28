@@ -1,0 +1,7 @@
+# Local scratch and upstream reference clone
+/tstack/
+*.zip
+
+# OS and editor noise
+.DS_Store
+Thumbs.db

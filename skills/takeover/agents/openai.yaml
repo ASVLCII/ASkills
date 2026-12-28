@@ -1,0 +1,3 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Pick up and finish work someone handed over"
