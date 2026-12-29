@@ -1,30 +1,26 @@
 # ASkills
 
+Seven Markdown skills for clearer replies, reviews and handoffs. No required model, provider, OS, shell or Git host.
+
 [AScode, ASresearch, ASdesign and ASwrite](COMPANIONS.md) are optional plugins with 25 specialist skills and four standalone alternatives.
 
 [UTK — Ultimate Token Killer](UTK/README.md) is an optional companion for reducing agent context. It also has a [standalone repository](https://github.com/ASVLCII/UTK).
 
 [Choose a skill](skills/askills/SKILL.md) · [Plugin setup](PLUGIN.md)
 
-Run `python package_plugin.py` with Python 3.9+ to build `ASkills-plugin.zip`. The archive contains a local marketplace, seven skills, the ASkills selection guide and optional reply defaults.
-
-Universal agent skills that work with any capable model, provider, or operating system. Plain Markdown, no dependencies.
-
-Seven skills, built from the ideas in [TStack](https://github.com/t3dotgg/tstack) and generalized so they are not tied to one agent, model, forge, or workflow:
-
-| Skill | What it does |
+| Skill | Use it to |
 | --- | --- |
-| `simple-dimple` | Answers in plain, short, easy-to-scan language. |
-| `anti-yap` | Keeps only the main point and cuts filler, repetition, and unasked extras. |
-| `reconcile` | Checks whether older work still deserves to exist: keep, update, rework, replace, or retire. |
-| `review-loop` | Runs bounded rounds of review, verification, fixes, and rechecks. |
-| `resume` | Rebuilds context from whatever evidence exists and finds the next useful action. |
-| `council` | Examines a decision from independent perspectives without silently editing the work. |
-| `takeover` | Finishes work inherited from a person, another agent, or an earlier attempt. |
-
-The cross-provider installers set `simple-dimple` and `anti-yap` as the default reply style in supported instruction files. Plugin-only installs leave your global rules alone.
+| `simple-dimple` | Explain in plain words. |
+| `anti-yap` | Cut filler and repetition. |
+| `reconcile` | Decide whether to keep, update, rework, replace or retire old work. |
+| `review-loop` | Review, fix and recheck within a round limit. |
+| `resume` | Recover context and find the next step. |
+| `council` | Weigh a decision from several perspectives without editing. |
+| `takeover` | Finish work someone else started. |
 
 ## Install
+
+The installer sets `simple-dimple` and `anti-yap` as reply defaults. Use `-NoInstructions`, `--no-instructions` or the [plugin](PLUGIN.md) to leave global instructions alone. Your explicit style and format requests always win.
 
 Requires Git and either PowerShell (Windows) or Bash (macOS, Linux, WSL, Git Bash).
 
@@ -54,9 +50,9 @@ Preview first with `.\install.ps1 -DryRun` or `./install.sh --dry-run`.
 | `-NoSkills` | `--no-skills` | Skip installing the skills. |
 | `-NoInstructions` | `--no-instructions` | Skip installing the default reply style. |
 
-The installer is idempotent. It only manages its own marked block (`askills:default`) inside instruction files, so your existing instructions stay intact.
+Rerunning the installer updates only its `askills:default` block in instruction files. Delete that block to remove the defaults while keeping the skills.
 
-## What gets installed where
+## Install locations
 
 ### Skills
 
@@ -73,7 +69,7 @@ If `CLAUDE_CONFIG_DIR` is set, the installer uses `$CLAUDE_CONFIG_DIR` instead o
 
 ### Default reply style
 
-The text in [defaults/reply-style.md](defaults/reply-style.md) is written into each provider's global instructions file inside an `askills:default` block:
+The installer adds [reply defaults](defaults/reply-style.md) to these files inside an `askills:default` block.
 
 | File | Provider |
 | --- | --- |
@@ -93,41 +89,29 @@ The text in [defaults/reply-style.md](defaults/reply-style.md) is written into e
 2. In T3 Code, run **Restart agent session** from the command palette, or start a new thread.
 3. Type `$` (or `/`) in the composer to see the installed skills.
 
-T3 Code has no single global "custom instructions" setting shared by every provider: each agent loads its own files, so the installer writes each documented location. Skills are enabled by default in T3 Code, so nothing needs to be turned on in **Settings → Tools**.
+Skills are enabled by default. T3 Code has no shared global instructions across providers. The installer writes to each provider's file listed above.
 
-Two T3 providers are not covered by files:
-
-- **Muse Code** loads its own skills and does not show them in the `$` menu.
-- **Third-party ACP agents** get skills from the agent itself.
-
-For those, paste [defaults/reply-style.md](defaults/reply-style.md) into whatever global instruction mechanism they provide. If your Cursor or Grok Build version ignores home rule files, paste the same text into its User Rules.
+For **Muse Code** (no `$` menu) and **third-party ACP agents** (agent-provided skills), paste [the reply defaults](defaults/reply-style.md) into the provider's global instructions. If Cursor or Grok Build ignores home rules, use User Rules.
 
 ## Manual install
 
-- **User-wide, shared standard:** copy the folders under `skills/` into `~/.agents/skills/`. Claude Code also needs them in `~/.claude/skills/`.
-- **One project only:** copy the folders under `skills/` into `.agents/skills/` in that repository (or `.claude/skills/` for Claude Code).
-- **New provider or custom folder:** point its skill directory at the same folders, or copy them in.
+Copy the folders under `skills/` to `~/.agents/skills/` globally or `.agents/skills/` in one project. For Claude Code, use `~/.claude/skills/` or `.claude/skills/`. Other hosts can point to the same folders.
 
-Each skill is a normal Agent Skills folder: a `SKILL.md` with `name` and `description` frontmatter, plus an optional `agents/openai.yaml` for Codex UI labels that other tools ignore.
+Each `SKILL.md` declares a name and description. Optional `agents/openai.yaml` files supply Codex labels.
 
 ## Using the skills
 
-- Invoke by name: `$council Should we rewrite the API?`, `$reconcile Is this migration plan still right?`
-- Combine skills: `$council $simple-dimple Should I switch to Linux?`
-- `simple-dimple` and `anti-yap` apply automatically to every reply once installed. A request for a different style, format, or level of detail still wins.
-- Remove the default by deleting the `askills:default` blocks (or running the installer with `-Uninstall` / `--uninstall`).
+- `$council Should we rewrite the API?`
+- `$reconcile Is this migration plan still right?`
+- `$council $simple-dimple Should I switch to Linux?`
 
-## Why these are universal
+Keep warnings, uncertainty and facts that affect the decision, even in short replies. A review or catch-up request never authorizes publishing, closing or force-pushing. Skills distinguish blocked, skipped, failed and passed checks. Claiming a problem could not be reproduced requires an actual attempt.
 
-- No required model, provider, tool, or operating system. Each skill uses whatever capabilities exist in the current environment.
-- Missing checks are reported as not run, blocked, failed, or passed. They are never invented, and "couldn't reproduce" requires actually trying.
-- No GitHub-only or shell-only assumptions in the core procedures.
-- Shortening a reply never removes warnings, uncertainty, or facts that change the decision.
-- Permissions are respected: a request to review or catch up does not authorize publishing, closing, or force-pushing anything.
+## Build and test
 
-## Tests
+With Python 3.9+, run `python package_plugin.py` to build `ASkills-plugin.zip`. It includes a local marketplace, seven skills, the selection guide and optional reply defaults.
 
-`tests/` holds 64 stress-test prompts with expected behavior across replies (`replies.md`), handoffs (`handoffs.md`), decisions (`decisions.md`), and combined or literal-format cases (`combinations.md`). See [tests/README.md](tests/README.md). Run them against any model to check how well it follows the skills.
+Run the [64 stress tests](tests/README.md) against any model to check replies, handoffs, decisions and combined requests.
 
 ## Credits and license
 
