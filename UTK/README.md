@@ -1,22 +1,10 @@
 # UTK — Ultimate Token Killer
 
-## UTK Lite for OpenCode
+## Main plugin
 
-Use [utk-lite.mjs](opencode/utk-lite.mjs) on its own. Copy it to `~/.config/opencode/plugins/utk-lite.js`, move any existing UTK plugin outside that directory and restart OpenCode. To switch back, remove Lite and restore your original plugin.
+ASkills includes UTK with Focus enabled by default. Other editions and their benchmarks live in the [standalone UTK repository](https://github.com/ASVLCII/UTK).
 
-Lite compresses repeated reads, file listings, skill catalogs and repetitive test output in the current context. It leaves tools, model selection and workflows alone. Include `UTK_RAW` in your request to bypass it. Run `node opencode/lite.test.mjs` to verify. See [two-round results](lite-results.json).
-
-## v0.4 experiment
-
-Set the OpenCode plugin option `economy` to true to try skill reuse, lookup reminders, shorter JavaScript function reads and pruning of superseded edit snapshots. Broad reviews skip the extra history pruning. These hints do not block tool calls. Use UTK_RAW to bypass the extra history processing.
-
-Run `node opencode/verify.mjs node --test` to run local tests with short success output. The wrapper preserves exit failures and removes recognized passing TAP blocks. It streams large logs unchanged after 4 MiB. The plugin never starts tests on its own.
-
-In [three Luna tasks](economy-results.json), Economy used 6% fewer tokens than Focus after repairs and 1.6% more than plain OpenCode. Run `node economy-check.mjs PROJECT CLONE` for the targeted runtime checks.
-
-The [two-round rerun](economy-recheck.json) used stable lookup hints and added checks for omitted options. Economy used 4.5% more tokens on initial attempts and 28.4% fewer including repairs. Savings varied from 7.6% to 53.1% across the two rounds. The same three tasks were repeated, so this does not estimate general savings.
-
-The OpenCode plugin enables Focus by default and leaves experimental batching off. Set `experimentalFocus` to false to disable Focus. See [benchmarks and options](v04.md).
+Set `experimentalFocus` to false to disable Focus. See [benchmarks and options](v04.md).
 
 ## v0.3 preview
 

@@ -1,66 +1,4 @@
 // OpenCode v2. No disk cache and no mutations to commands or user messages.
-import {execFileSync} from "node:child_process"
-import {isAbsolute} from "node:path"
-
-// One tracked-path index per plugin instance. Never read file contents here.
-export function projectIndex(root) {
-  if (!root || !isAbsolute(root)) return []
-  try {
-    return execFileSync("git",["-C",root,"ls-files","-z"],{
-      encoding:"utf8",timeout:1500,maxBuffer:4*1024*1024,stdio:["ignore","pipe","ignore"]
-    }).split("\0").filter(p=>/^[\w./-]{1,150}$/.test(p) && !/(^|\/)(vendor|dist|node_modules|\.git|\.env)(\/|$)/.test(p))
-  } catch { return [] }
-}
-
-export function indexedBatch(paths,goal) {
-  const names=new Set(goal.toLowerCase().match(/[\w-]+\.[a-z0-9]{1,8}\b/g)||[])
-  const groups=new Map()
-  for(const path of paths){
-    const name=path.split("/").pop().toLowerCase()
-    if(!names.has(name)) continue
-    if(!groups.has(name)) groups.set(name,[])
-    groups.get(name).push(path)
-  }
-  const matches=[]
-  for(const group of groups.values()){
-    const src=group.filter(p=>p.startsWith("src/"))
-    if(group.length===1) matches.push(group[0])
-    else if(src.length===1) matches.push(src[0])
-  }
-  const parents=new Set(matches.map(p=>p.slice(0,p.lastIndexOf("/")+1)))
-  for(const group of groups.values()){
-    if(group.some(p=>matches.includes(p))) continue
-    const siblings=group.filter(p=>parents.has(p.slice(0,p.lastIndexOf("/")+1)))
-    if(siblings.length===1) matches.push(siblings[0])
-  }
-  return matches.slice(0,3)
-}
-
-// Rebuild references from visible history so host compaction cannot orphan them.
-export function reuseHistory(messages) {
-  const cache=new Map()
-  for(const m of messages) if(m.role==="tool") m.content=m.content.map(p=>{
-    if(p.result?.type!=="text" || !p.id) return p
-    const text=p.result.value
-    if(typeof text!=="string" || text.length<1024) return p
-    const read=p.name==="read" && /^Read file .+, lines \d+-\d+/.exec(text)
-    const diff=["shell","bash"].includes(p.name) && text.startsWith("diff --git ") && !text.includes("UTK_RAW")
-    if(!read && !diff) return p
-    const key=read?read[0]:text.split("\n",1)[0]
-    const base=cache.get(key)
-    if(!base){cache.set(key,{id:p.id,text});return p}
-    let value
-    if(text===base.text) value="[UTK: same output as "+base.id+"]"
-    else if(diff){
-      const a=base.text.split("\n"),b=text.split("\n")
-      let i=0,j=0
-      while(i<a.length && i<b.length && a[i]===b[i]) i++
-      while(j<Math.min(a.length,b.length)-i && a[a.length-1-j]===b[b.length-1-j]) j++
-      value="[UTK git diff vs "+base.id+": after "+i+" lines replace "+(a.length-i-j)+" lines with "+(b.length-i-j)+" lines]\n"+b.slice(i,b.length-j).join("\n")
-    }
-    return value && value.length<text.length*0.8 ? {...p,result:{...p.result,value}} : p
-  })
-}
 export function compact(text) {
   if (typeof text !== "string" || text.length < 512) return text
   const lines = text.split("\n")
@@ -80,7 +18,6 @@ export function compact(text) {
 // Fold only repetitive progress and directory prefixes. Keep paths and diagnostics.
 export function reduceOutput(command, text) {
   if (typeof text !== "string" || text.length < 512 || /UTK_RAW|[|;&<>\r\n]/.test(command)) return text
-  if (/^\s*node --test(?:\s|$)/.test(command)) return text.replace(/^ok \d+ - [^\n]+\r?\n  ---\r?\n(?:  (?:duration_ms|type): [^\n]+\r?\n)+  \.\.\.\r?\n/gm,"")
   if (/^\s*(?:(?:python[\d.]*|py)\s+-m\s+)?(?:pytest|cargo test|go test|jest|vitest|npm test)(?:\s|$)/.test(command)) return compact(text)
   if (/^\s*(?:cargo (?:build|check)|cmake --build|make|ninja|npm run build)\b/.test(command)) {
     return text.replace(/(?:^(?:[ \t]*(?:Compiling|Checking) [\w-]+ v[\d.]+|\[ *\d+%\] Building \w+ object [\w./-]+)\r?\n){5,}/gm,
@@ -213,19 +150,10 @@ export function route(text) {
 }
 
 // Only specialize explicit single-symbol inspection. Broad reviews keep full reads.
-export function focus(text, goal, minLines=75, economy=false) {
+export function focus(text, goal, minLines=75) {
   const symbol = /\binspect (?:the )?(?:function |method )?`?([A-Za-z_]\w*)\b/i.exec(goal)?.[1]
   if (!symbol || /full|entire|verbatim|UTK_RAW|review|compare|all functions/i.test(goal)) return text
   const lines = text.split("\n")
-  if(economy && lines.length>=minLines && /^Read file .+\.[cm]?[jt]s, lines /.test(lines[0])){
-    const body=lines.map(l=>l.replace(/^\d+: /,""))
-    const start=new RegExp("^(?:export (?:default )?)?(?:async )?function "+symbol+"\\s*\\(")
-    const hits=body.flatMap((s,i)=>start.test(s)?[i]:[])
-    if(hits.length!==1 || body.some(l=>l.includes("`") || l.includes("/*"))) return text
-    const i=hits[0],end=body.findIndex((s,j)=>j>i && /^}\s*;?\s*$/.test(s))
-    if(end<0 || end-i>lines.length*.7 || body.slice(i+1,end).some(s=>/^\S/.test(s))) return text
-    return [lines[0],"[UTK excerpt: "+symbol+" only. UTK_RAW for full source.]",...lines.slice(i,end+1)].join("\n")
-  }
   if (lines.length < minLines || !/^Read file .+\.py, lines /.test(lines[0])) return text
   const body = lines.map(l=>l.replace(/^\d+: /,""))
   const hits = body.flatMap((s,i)=>new RegExp("^ *(?:async )?def "+symbol+"\\(").test(s)?[i]:[])
@@ -238,7 +166,7 @@ export function focus(text, goal, minLines=75, economy=false) {
     ...lines.slice(Math.max(1,i-3),end)].join("\n")
 }
 
-export function optimize(e,goal,pressure,economy=false) {
+export function optimize(e,goal,pressure) {
   const tools=e.tools||{}
   if (!goal.includes("UTK_RAW")) {
     if (/(?:^|[.!?\n]\s*)no shell(?:[.,!]|$)/i.test(goal)) {
@@ -272,62 +200,14 @@ export function optimize(e,goal,pressure,economy=false) {
       const text=p.result.value
       if (reads.has(text)) return p
       reads.add(text)
-      const value=focus(text,goal,pressure ? 40 : 75,economy)
+      const value=focus(text,goal,pressure ? 40 : 75)
       return value===text ? p : {...p,result:{...p.result,value}}
     })
   }
 }
 
-// Use only results still visible in this request. Never bypass a requested refresh.
-export function economize(e,goal){
-  if(/UTK_RAW|verbatim|refresh|recheck|repeat|audit|review|migration|architecture/i.test(goal)) return
-  const calls=new Map(), skills=new Map(), stale=new Map()
-  const edit=/\b(?:edit|implement|add|fix|extend)\b/i.test(goal)
-  const simple=goal.length<600 && edit && !/\b(?:debug|investigate|refactor|across)\b/i.test(goal)
-  for(const m of e.messages){
-    if(m.role==="user") stale.clear()
-    if(m.role==="assistant") for(const p of m.content) if(p.type==="tool-call") calls.set(p.id,p.input)
-    if(m.role!=="tool") continue
-    m.content=m.content.map(p=>{
-      const input=calls.get(p.id),value=p.result?.value
-      if(!input || p.result?.type!=="text" || typeof value!=="string") return p
-      if(p.name==="skill" && input.id){
-        const prev=skills.get(input.id)
-        if(prev?.value===value && value.length>120) return {...p,result:{...p.result,value:"[UTK: skill already loaded in "+prev.id+"]"}}
-        skills.set(input.id,{id:p.id,value})
-      }
-      if(simple && p.name==="edit" && input.path) stale.set(input.path,true)
-      return p
-    })
-  }
-  // Drop superseded snapshots only after a replacement of the same range is visible.
-  const latest=new Set()
-  for(const m of [...e.messages].reverse()) if(m.role==="tool") m.content=m.content.map(p=>{
-    const path=calls.get(p.id)?.path
-    if(!stale.has(path) || p.name!=="read" || p.result?.type!=="text") return p
-    const v=p.result.value,h=/^Read file .+, lines \d+-\d+/.exec(v)?.[0]
-    if(!h || v.includes("[UTK") || v.length<2048) return p
-    if(latest.has(h)) return {...p,result:{...p.result,value:"[UTK: superseded by later read of "+h+"]"}}
-    latest.add(h)
-    return p
-  })
-  function hint(k,msg){
-    const t=e.tools?.[k]
-    if(t && !t.description?.includes(msg)) e.tools[k]={...t,description:(t.description||"")+"\n"+msg}
-  }
-  // Stable tool descriptions avoid invalidating the prompt prefix after every lookup.
-  for(const k of ["grep","glob"]) hint(k,"Reuse unchanged matches unless verifying.")
-  if(simple){
-    hint("read","For small changes, read known paths together.")
-    if(/\b(?:optional|options?|defaults?)\b/i.test(goal)){
-      const check="Before editing, trace the existing call with the option omitted, then explicit false/zero and invalid inputs. Validate supplied values without rejecting internal defaults. Preserve early returns."
-      for(const k of ["patch","apply_patch","edit"]) hint(k,check)
-    }
-  }
-}
-
 export function automation(limit = 100000, options={}) {
-  options={experimentalFocus:true,experimentalBatch:false,...options}
+  options={experimentalFocus:true,...options}
   const sessions = new Map()
   const state = id => {
     if (!sessions.has(id)) {
@@ -337,12 +217,6 @@ export function automation(limit = 100000, options={}) {
     return sessions.get(id)
   }
   function before(event) {
-    if(options.economy && ["grep","glob","skill"].includes(event.tool)){
-      const s=state(event.sessionID)
-      const key=JSON.stringify([event.tool,event.input])
-      if(s.recent.at(-1)?.signature===key && !s.recent.at(-1).failed && !/UTK_RAW|repeat|refresh|recheck/i.test(s.goal||""))
-        s.pending.add("Repeated lookup. Reuse unchanged results before requesting another lookup.")
-    }
     if (event.codemode || !/(?:^|[.:/])(?:task|delegate_task|subagent)$/.test(event.tool)) return
     const input = event.input
     if (!input || typeof input !== "object") return
@@ -370,7 +244,7 @@ export function automation(limit = 100000, options={}) {
     if (options.experimentalFocus===true && e.tool==="read" && s.goal && e.status==="completed" && !e.input?.offset && !e.input?.limit &&
         Array.isArray(e.result?.content)) {
       e.result={...e.result,content:e.result.content.map(p=>p.type==="text" && p.text.length>24000
-        ? {...p,text:focus(p.text,s.goal,75,options.economy)} : p)}
+        ? {...p,text:focus(p.text,s.goal)} : p)}
     }
     const failed = e.status === "error" || Number(e.result?.metadata?.exit ?? e.result?.exit ?? 0) !== 0
     if (e.tool==="shell" && e.status==="completed" && !failed && e.id &&
@@ -399,24 +273,8 @@ export function automation(limit = 100000, options={}) {
     const request = [...e.messages].reverse().find(m=>m.role==="user")
     const goal = request?.content?.filter(p=>p.type==="text").map(p=>p.text).join("\n")
     const skill = route(goal)
-    if(options.economy && goal) economize(e,goal)
-    let skipTrim=false
-    if (options.experimentalFocus===true && options.experimentalBatch!==true) {
-      optimize(e,goal||"",limit>0 && JSON.stringify(e.messages).length>limit*3,options.economy)
-    } else if(options.experimentalFocus===true) {
-      const size=JSON.stringify(e.messages).length
-      const pressure=limit>0 && size>limit*3
-      const raw=/UTK_RAW|verbatim/i.test(goal||"")
-      if(!raw){
-        const batch=indexedBatch(options.paths||[],goal||"")
-        if(batch.length && e.tools?.read){
-          const read=e.tools.read
-          e.tools.read={...read,description:(read.description||"")+"\nTracked paths: "+JSON.stringify(batch)+". Use directly when relevant."}
-        }
-        optimize(e,goal||"",pressure,options.economy)
-        if(pressure || size>8192) reuseHistory(e.messages)
-        skipTrim=size<4096 && !pressure
-      } else return
+    if (options.experimentalFocus===true) {
+      optimize(e,goal||"",limit>0 && JSON.stringify(e.messages).length>limit*3)
     }
     const focused=options.experimentalFocus===true && !/UTK_RAW|verbatim/i.test(goal||"")
     s.listOutput=focused && /\b(?:return(?:s|ing)?|into|produce(?:s)?)\s+(?:a\s+)?list\b/i.test(goal||"")
@@ -446,7 +304,7 @@ export function automation(limit = 100000, options={}) {
         s.pending.clear()
       }
     }
-    if(!skipTrim) trimContext(e,focused)
+    trimContext(e,focused)
   }
   function prompt(e) {
     const text=e.prompt?.text||""
@@ -467,8 +325,7 @@ export default {
   id: "utk",
   async setup(ctx) {
     const opts=ctx.options||{}
-    const paths=opts.experimentalFocus!==false && opts.experimentalBatch===true ? projectIndex(opts.repoRoot || ctx.directory) : []
-    const auto = automation(opts.contextBudget ?? 100000,{...opts,paths})
+    const auto = automation(opts.contextBudget ?? 100000,opts)
     if (ctx.session) {
       await ctx.session.hook("context", auto.context)
       await ctx.session.hook("prompt",auto.prompt)
