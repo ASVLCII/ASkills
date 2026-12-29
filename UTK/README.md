@@ -1,5 +1,7 @@
 # UTK — Ultimate Token Killer
 
+Ask for `utk stats` to see today’s OpenCode usage and estimated context reduction. [Setup and limits](STATS.md)
+
 ## Main plugin
 
 ASkills includes UTK with Focus enabled by default. Other editions and their benchmarks live in the [standalone UTK repository](https://github.com/ASVLCII/UTK).
