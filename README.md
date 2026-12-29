@@ -2,7 +2,7 @@
 
 Seven Markdown skills for clearer replies, reviews and handoffs. No required model, provider, OS, shell or Git host.
 
-[AScode, ASresearch, ASdesign and ASwrite](COMPANIONS.md) are optional plugins with 25 specialist skills and four standalone alternatives.
+[AScode, ASresearch, ASdesign, ASwrite and ASK](COMPANIONS.md) are optional plugins with 30 specialist skills and five standalone alternatives.
 
 [UTK — Ultimate Token Killer](UTK/README.md) is an optional companion for reducing agent context. It also has a [standalone repository](https://github.com/ASVLCII/UTK).
 

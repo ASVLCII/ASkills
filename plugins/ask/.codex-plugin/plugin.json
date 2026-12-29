@@ -1,0 +1,11 @@
+{
+  "name": "ask",
+  "version": "0.2.0",
+  "description": "Reuse project decisions, test assumptions and resolve routine choices independently.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASK",
+    "shortDescription": "Decide when to act, investigate or ask",
+    "category": "Developer Tools"
+  }
+}
