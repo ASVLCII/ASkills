@@ -1,6 +1,6 @@
 ---
 name: rule-maker
-description: Define durable project principles and resolve competing design priorities.
+description: Turn recurring choices into project rules and resolve conflicting design priorities.
 ---
 
 # ASK

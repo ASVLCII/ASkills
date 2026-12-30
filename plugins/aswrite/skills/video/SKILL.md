@@ -1,6 +1,6 @@
 ---
 name: video
-description: Use ASwrite to plan and assemble footage, captions and HTML video.
+description: Plan and assemble footage, captions and HTML video into a coherent story.
 ---
 
 # ASwrite

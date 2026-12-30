@@ -10,6 +10,13 @@
 # Set ASKILLS_HOME to install into a different home directory.
 set -euo pipefail
 
+if [[ ${1:-} == --selection ]]; then
+  shift
+  interpreter=python3
+  if ! python3 --version >/dev/null 2>&1; then interpreter=python; fi
+  exec "$interpreter" "$(dirname -- "$0")/selection.py" "$@"
+fi
+
 DRY_RUN=0
 UNINSTALL=0
 NO_SKILLS=0

@@ -1,6 +1,6 @@
 ---
 name: decision-log
-description: Record, retrieve or supersede a project decision so it need not be asked again.
+description: Record an approved project decision, retrieve its rationale or replace an outdated decision.
 ---
 
 # ASK

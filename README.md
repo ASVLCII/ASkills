@@ -116,3 +116,11 @@ Run the [64 stress tests](tests/README.md) against any model to check replies, h
 ## Credits and license
 
 Inspired by [TStack](https://github.com/t3dotgg/tstack). Released under the [MIT License](LICENSE).
+
+## Automatic skill selection
+
+Run `./install.ps1 -Selection -DryRun` on Windows or `bash install.sh --selection --dry-run` on Unix. Remove the dry-run option to apply. Requires Python 3.11+. Repeat to update. Add `-Uninstall` or `--uninstall` to remove managed files and instructions.
+
+This separate mode detects codex, claude, opencode and agy on PATH. It leaves the legacy reply defaults alone. It applies Anti-Yap and Simple Dimple to every reply and installs 30 namespaced skills and UTK, reusing enabled native Codex groups with cached skills. Update native plugins separately. OpenCode also gets the UTK hook with Focus and local character counts enabled. Use UTK_RAW for exact output. The Python helper runs without a launcher.
+
+Edit defaults/skill-selection.md to change the shared policy. The installer backs up existing guides before changing them and stops on unmanaged or edited skill files. Use an isolated home with precreated provider directories for tests. Run `python test_selection.py` from the repository root.

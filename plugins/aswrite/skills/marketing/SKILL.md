@@ -1,6 +1,6 @@
 ---
 name: marketing
-description: Use ASwrite to write landing pages, campaigns and search content.
+description: Write marketing copy for landing pages, campaigns and search content.
 ---
 
 # ASwrite

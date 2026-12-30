@@ -10,7 +10,7 @@ check(ctx.system[0].text.includes("cross-agent"))
 check(ctx.system[0].text.includes("Estimated context"))
 check(ctx.tools.skill.description.includes("resume"))
 check(auto.usage("two")===0)
-check(route("how to debug this")==="systematic-debugging")
+check(route("how to debug this")==="ascode-debug")
 check(route("Write a haiku")==="")
 const log="\x60\x60\x60log\n"+"PASS example\n".repeat(100)+"ERROR 234\n\x60\x60\x60"
 const input="No edits.\n"+log+"\n"+log

@@ -1,6 +1,6 @@
 ---
 name: draft
-description: Use ASwrite to draft articles, documents, emails and posts.
+description: Draft an article, document, email or post from a brief.
 ---
 
 # ASwrite

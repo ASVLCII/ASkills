@@ -164,7 +164,11 @@ export function route(text) {
     [/\b(?:take over|finish the handoff)\b/i,"takeover"],
     [/\b(?:review loop|review and fix|fix and recheck)\b/i,"review-loop"],
     [/\b(?:council|multiple perspectives)\b/i,"council"],
-    [/\b(?:debug|diagnose|root cause)\b/i,"systematic-debugging"]
+    [/\b(?:debug|diagnose|root cause|crash(?:es|ed|ing)?|failing tests?)\b/i,"ascode-debug"],
+    [/\b(?:build|design|create|redesign)\b.{0,65}\b(?:page|screen|ui|interface|layout|dashboard)\b/i,"asdesign-ui"],
+    [/\b(?:edit|rewrite|proofread|polish)\b.{0,50}\b(?:email|draft|article|post|text|letter)\b/i,"aswrite-edit"],
+    [/\b(?:primary sources?|fact.check|verify (?:this|these) claims?)\b/i,"asresearch-sources"],
+    [/\b(?:worth (?:doing|building|pursuing)|should (?:i|we) (?:proceed|choose|build))\b/i,"ask-decide"]
   ]
   return rules.find(([pattern])=>pattern.test(text))?.[1] || ""
 }
@@ -292,7 +296,11 @@ export function automation(limit = 100000, options={}) {
     const s = state(e.sessionID)
     const request = [...e.messages].reverse().find(m=>m.role==="user")
     const goal = request?.content?.filter(p=>p.type==="text").map(p=>p.text).join("\n")
-    const skill = route(goal)
+    const requested = route(goal)
+    const available = id => e.system?.some(p => p.text?.includes("<id>"+id+"</id>") ||
+      p.text?.includes(id+" \u2014 "))
+    const skill = requested && available(requested) ? requested :
+      requested === "ascode-debug" && available("systematic-debugging") ? "systematic-debugging" : ""
     if (options.experimentalFocus===true) {
       optimize(e,goal||"",limit>0 && JSON.stringify(e.messages).length>limit*3)
     }
@@ -310,8 +318,13 @@ export function automation(limit = 100000, options={}) {
       const hint="Load required skills together when independent. Reuse instructions already in context. Skip unrelated workflows."
       if(!tool.description?.includes(hint)) e.tools.skill={...tool,description:(tool.description||"")+"\n"+hint}
     }
-    if (!focused && skill && e.tools?.skill && e.system?.some(p=>p.text?.includes("<id>"+skill+"</id>")))
-      e.tools.skill.description += "\nSuggested workflow if consistent with the request: "+skill+"."
+    if (e.tools?.skill) {
+      const tool = e.tools.skill
+      const prefix = "\nSuggested workflow if consistent with the request: "
+      const clean = (tool.description || "").replace(/\nSuggested workflow if consistent with the request: [\w:.-]+\./g,"")
+      const suggest = skill && !/UTK_RAW|verbatim/i.test(goal || "")
+      e.tools.skill = {...tool,description:clean + (suggest ? prefix + skill + "." : "")}
+    }
     // Approximate the active context when provider accounting is unavailable.
     const estimate = Math.ceil(JSON.stringify([e.system,e.messages,e.tools]).length/4)
     s.tokens = estimate

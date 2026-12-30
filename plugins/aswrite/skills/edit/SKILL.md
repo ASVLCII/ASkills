@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Use ASwrite to edit for clarity and natural voice.
+description: Edit prose for clarity, concision and natural voice while preserving meaning.
 ---
 
 # ASwrite

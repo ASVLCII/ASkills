@@ -1,6 +1,6 @@
 ---
 name: trends
-description: Research recent developments and community reactions when requested through ASresearch.
+description: Investigate recent developments, emerging patterns and community reactions.
 ---
 
 # ASresearch

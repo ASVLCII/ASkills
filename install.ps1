@@ -28,6 +28,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -DryRun
 #>
 [CmdletBinding()]
 param(
+    [switch]$Selection,
     [switch]$DryRun,
     [switch]$Uninstall,
     [switch]$NoSkills,
@@ -39,6 +40,16 @@ $ErrorActionPreference = 'Stop'
 
 $RepoRoot = $PSScriptRoot
 if (-not $RepoRoot) { $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path }
+if ($Selection) {
+    if ($NoSkills -or $NoInstructions) { throw 'Selection installs skills and instructions together.' }
+    $options = @()
+    if ($HomeDir) { $options += @('--home', $HomeDir) }
+    if ($DryRun) { $options += '--dry-run' }
+    if ($Uninstall) { $options += '--uninstall' }
+    python (Join-Path $RepoRoot 'selection.py') @options
+    if ($LASTEXITCODE) { throw 'Selection install failed' }
+    return
+}
 $SkillsSource = Join-Path $RepoRoot 'skills'
 $BlockSource = Join-Path $RepoRoot 'defaults\reply-style.md'
 

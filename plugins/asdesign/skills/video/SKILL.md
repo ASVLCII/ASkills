@@ -1,6 +1,6 @@
 ---
 name: video
-description: Use ASdesign to produce timed explainers, rendered video and GIF exports.
+description: Render animated explainers, timed graphics, videos and GIFs.
 ---
 
 # ASdesign

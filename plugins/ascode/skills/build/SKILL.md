@@ -1,6 +1,6 @@
 ---
 name: build
-description: Use for AScode requests to implement a feature in small tested slices.
+description: Implement a feature or change existing code in small, tested steps.
 ---
 
 # AScode build

@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Use ASdesign to design responsive interfaces and agent activity views.
+description: Design responsive interfaces, layouts, components and agent activity views.
 ---
 
 # ASdesign

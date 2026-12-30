@@ -1,6 +1,6 @@
 ---
 name: inspect
-description: Explain shipped software behavior from artifact evidence when requested through ASresearch.
+description: Investigate shipped software behavior using artifacts and observed evidence.
 ---
 
 # ASresearch

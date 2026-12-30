@@ -1,6 +1,6 @@
 ---
 name: graphics
-description: Use ASdesign to build interactive 2D canvases and 3D scenes.
+description: Create static graphics, illustrations and visual assets.
 ---
 
 # ASdesign

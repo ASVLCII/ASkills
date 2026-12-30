@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Use ASdesign to critique visual hierarchy, accessibility and interaction quality.
+description: Audit a design for usability, hierarchy, accessibility and interaction problems.
 ---
 
 # ASdesign

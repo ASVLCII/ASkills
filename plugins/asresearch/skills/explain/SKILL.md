@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Explain how a codebase works through one concrete example when requested through ASresearch.
+description: Explain how code works by tracing a concrete example through the implementation.
 ---
 
 # ASresearch

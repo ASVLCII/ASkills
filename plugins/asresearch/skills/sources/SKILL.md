@@ -1,6 +1,6 @@
 ---
 name: sources
-description: Find and cross-check primary and community sources when requested through ASresearch.
+description: Research a question, verify claims and compare primary sources with community evidence.
 ---
 
 # ASresearch

@@ -1,6 +1,6 @@
 ---
 name: review
-description: Use for AScode requests to review a diff for concrete regressions without editing.
+description: Review a diff or pull request for concrete bugs, regressions and missing tests without editing.
 ---
 
 # AScode review

@@ -1,6 +1,6 @@
 ---
 name: slides
-description: Use ASdesign to build editable slide decks and visual narratives.
+description: Build or revise editable slides and presentation decks.
 ---
 
 # ASdesign

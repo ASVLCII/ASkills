@@ -1,6 +1,6 @@
 ---
 name: ideas
-description: Use ASwrite to develop distinct angles for a brief.
+description: Brainstorm distinct angles, topics or concepts for a writing brief.
 ---
 
 # ASwrite

@@ -1,6 +1,6 @@
 ---
 name: decide
-description: Decide whether to act, investigate or ask when a project choice is unclear.
+description: Choose between acting, investigating or asking for clarification when a project decision is unclear.
 ---
 
 # ASK

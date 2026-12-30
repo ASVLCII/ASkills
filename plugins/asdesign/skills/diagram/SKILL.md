@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Use ASdesign to explain architecture, decisions and processes visually.
+description: Draw a diagram of a system, process, decision or relationship.
 ---
 
 # ASdesign

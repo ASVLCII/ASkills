@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Use for AScode requests to check whether a change is ready to ship.
+description: Check a completed change against acceptance criteria and assess release readiness.
 ---
 
 # AScode verify

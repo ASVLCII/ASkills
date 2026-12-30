@@ -1,6 +1,6 @@
 ---
 name: script
-description: Use ASwrite to write timed video scripts and shot lists.
+description: Write timed video scripts, narration and shot lists.
 ---
 
 # ASwrite

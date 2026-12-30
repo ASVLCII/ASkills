@@ -1,6 +1,6 @@
 ---
 name: map
-description: Map dependencies and relationships across code and documents when requested through ASresearch.
+description: Map dependencies and relationships across files, modules and documents.
 ---
 
 # ASresearch

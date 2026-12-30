@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Use for AScode requests to diagnose a failure and verify the root cause.
+description: Diagnose crashes, failing tests, regressions and unexpected software behavior.
 ---
 
 # AScode debug

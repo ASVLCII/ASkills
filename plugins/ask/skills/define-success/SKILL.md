@@ -1,6 +1,6 @@
 ---
 name: define-success
-description: Define measurable outcomes for a project and its subsystems.
+description: Define measurable success criteria and acceptance checks for a project or feature.
 ---
 
 # ASK

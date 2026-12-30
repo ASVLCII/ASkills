@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Use for AScode requests to plan a coding change before editing.
+description: Plan a coding change, identify affected files and choose verification steps before editing.
 ---
 
 # AScode plan

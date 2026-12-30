@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: Use for AScode requests to reduce unnecessary code while preserving behavior.
+description: Simplify code, remove duplication or delete obsolete paths while preserving behavior.
 ---
 
 # AScode simplify

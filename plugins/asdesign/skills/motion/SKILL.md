@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Use ASdesign to animate interface transitions, gestures and live values.
+description: Design interface animations, gestures, transitions and live value changes.
 ---
 
 # ASdesign

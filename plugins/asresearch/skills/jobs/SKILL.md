@@ -1,6 +1,6 @@
 ---
 name: jobs
-description: Find and rank job openings against a candidate profile when requested through ASresearch.
+description: Find job openings and rank them against a candidate profile.
 ---
 
 # ASresearch

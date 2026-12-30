@@ -1,6 +1,6 @@
 ---
 name: empirical-research
-description: Test a proposal against project goals, principles and competing options.
+description: Compare proposals through experiments, evidence and measurable project goals.
 ---
 
 # ASK
