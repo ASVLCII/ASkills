@@ -16,3 +16,7 @@ Sources: [motion](https://github.com/motiondivision/motion), [anime](https://git
 ## Operational checks
 
 When reduced motion is enabled, cancel pending transitions and apply the latest state immediately. Ignore stale completion callbacks.
+
+## Interaction checks
+
+Read [Interaction and geometry](../../references/interaction-geometry.md). Check continuity, cancellation, synchronized feedback and reduced motion.
